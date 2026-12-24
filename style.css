@@ -2056,3 +2056,32 @@ body.dark-mode .theme-toggle:hover {
 body.dark-mode #firefliesCanvas {
     opacity: 1;
 }
+
+/* Logo ở footer: bỏ nền be, để logo hiện đúng như ở header */
+.footer .logo-mark,
+body.dark-mode .footer .logo-mark {
+    background: transparent;
+}
+.footer .logo-img {
+    width: 65px;
+    height: 65px;
+}
+
+@media (max-width:760px){
+
+    .menu-tabs-grid{
+        display:flex;
+        overflow-x:auto;
+        gap:12px;
+        padding-bottom:10px;
+    }
+
+    .menu-tab-card{
+        min-width:180px;
+        height:90px;
+        flex-shrink:0;
+    }
+
+}
+
+

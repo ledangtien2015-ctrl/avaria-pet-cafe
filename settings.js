@@ -87,7 +87,7 @@
   const savedTime = parseFloat(sget('avaria_music_time'));
   if (!isNaN(savedTime)) music.addEventListener('loadedmetadata', () => { music.currentTime = savedTime; }, { once: true });
 
-    const musicSw = addRow(NOTE_ICON + 'Nhạc nền', MUSIC_NAME, (on) => {
+    const musicSw = addRow(NOTE_ICON + 'Nhạc nền', MUSIC_NAME, (on) => {  
     if (on) { music.play().catch(() => musicSw.setAttribute('aria-checked', 'false')); sset('avaria_music_playing', 'true'); }
     else { music.pause(); sset('avaria_music_playing', 'false'); }
   }, false);

@@ -2084,4 +2084,92 @@ body.dark-mode .footer .logo-mark {
 
 }
 
+/* ===== HERO MENU: ẢNH PHỦ KÍN KHUNG, TAB NẰM TRÊN ẢNH ===== */
+body .menu-hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    color: var(--white);
+    background:
+        linear-gradient(90deg,
+            rgba(22, 36, 24, .82) 0%,
+            rgba(22, 36, 24, .52) 48%,
+            rgba(22, 36, 24, .16) 100%),
+        url("https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2200&q=85")
+        center 55% / cover;
+}
+body.dark-mode .menu-hero {
+    background:
+        linear-gradient(90deg,
+            rgba(5, 10, 7, .92) 0%,
+            rgba(8, 16, 11, .75) 48%,
+            rgba(8, 16, 11, .35) 100%),
+        url("https://images.unsplash.com/photo-1475274047050-1d0c0975c63e?auto=format&fit=crop&w=2200&q=85")
+        center 55% / cover !important;
+}
+body .menu-hero > .container { position: relative; z-index: 1; }
 
+/* Màu chữ: tránh bị CSS trang Câu chuyện đè lên */
+.story-page .menu-hero h1 i { color: var(--stone-light); }
+.story-page .menu-hero p { color: rgba(240, 233, 220, .85); }
+
+/* Thanh tab nằm ở đáy ảnh */
+body .menu-hero .menu-tabs {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 40px;
+    top: auto;
+    z-index: 2;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    backdrop-filter: none;
+}
+body .menu-hero .menu-tabs .container {
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    margin: 0 auto;
+    padding: 6px;
+    gap: 4px;
+    display: flex;
+    justify-content: center;
+    overflow-x: auto;
+    background: rgba(22, 36, 24, .55);
+    border: 1px solid rgba(240, 233, 220, .25);
+    border-radius: 60px;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+body .menu-hero .menu-tabs a {
+    padding: 13px 28px;
+    border: 0;
+    border-radius: 50px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--stone-light);
+    background: transparent;
+    transform: none;
+    box-shadow: none;
+}
+body .menu-hero .menu-tabs a:hover {
+    background: rgba(240, 233, 220, .16);
+    color: var(--white);
+}
+body .menu-hero .menu-tabs a.is-active {
+    background: var(--stone-light);
+    color: var(--green-dark);
+}
+
+/* Bấm tab thì cuộn mượt, tiêu đề mục không bị header che */
+html { scroll-behavior: smooth; }
+.menu-section { scroll-margin-top: 110px; }
+
+@media (max-width: 760px) {
+    body .menu-hero { padding: 120px 0 130px; }
+    body .menu-hero .menu-tabs { bottom: 28px; }
+    body .menu-hero .menu-tabs a { padding: 11px 16px; font-size: 11px; letter-spacing: 1.5px; }
+}

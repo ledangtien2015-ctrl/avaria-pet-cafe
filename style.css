@@ -2173,3 +2173,37 @@ html { scroll-behavior: smooth; }
     body .menu-hero .menu-tabs { bottom: 28px; }
     body .menu-hero .menu-tabs a { padding: 11px 16px; font-size: 11px; letter-spacing: 1.5px; }
 }
+
+    /* ===== LOGO THỐNG NHẤT (bản 3) ===== */
+:root { --logo-ring: #3f5845; }
+body.dark-mode,
+.footer { --logo-ring: #5b7a62; }
+
+/* Khung bọc chỉ là vỏ trong suốt */
+body .logo-mark,
+body .footer .logo-mark,
+body.dark-mode .footer .logo-mark {
+    width: auto !important;
+    height: auto !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    display: flex;
+    align-items: center;
+    overflow: visible;
+}
+
+/* Logo: nền tròn xanh đậm + viền, đè luôn luật ".story-page img" */
+body img.logo-img,
+body .footer img.logo-img,
+body.story-page img.logo-img {
+    width: 56px !important;
+    height: 56px !important;
+    max-width: none;
+    margin: 4px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center;
+    flex-shrink: 0;
+    background: #293b2d;
+    box-shadow: 0 0 0 4px var(--logo-ring);
+}
